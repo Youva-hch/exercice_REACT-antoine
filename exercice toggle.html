@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle – useState & useEffect</title>
+
+    <!-- React UMD + Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Tailwind (facultatif pour un style simple) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-900 text-white min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-md" id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      function App() {
+        const [isActive, setIsActive] = useState(false);
+        const [counter, setCounter] = useState(0);
+
+        useEffect(() => {
+          // S'exécute à chaque changement de isActive
+          setCounter((c) => c + 1);
+        }, [isActive]);
+
+        return (
+          <div className="bg-slate-800/50 rounded-lg p-5 shadow-sm">
+            <h1 className="text-2xl font-semibold mb-4">Toggle avec effet</h1>
+            <div className="flex items-center gap-3 mb-4">
+              <button
+                className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500 transition-colors"
+                onClick={() => setIsActive((v) => !v)}
+              >
+                {isActive ? "Désactiver" : "Activer"}
+              </button>
+              <span className="text-slate-300">État actuel : {isActive ? "Actif" : "Inactif"}</span>
+            </div>
+            <p className="text-slate-200">
+              L'effet a été déclenché <span className="font-bold">{counter}</span> fois.
+            </p>
+            <p className="text-slate-400 text-sm mt-2">Astuce: cliquez sur le bouton pour changer l'état.</p>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+  </html>
+
+
